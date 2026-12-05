@@ -51,6 +51,8 @@ v1Router.post(
     '/workspace/:slug/members/promote',
     '/workspace/:slug/members/demote',
     '/workspace/:slug/removeMember',
+    '/workspace/:slug/channels/:channelId/member',
+    '/workspace/:slug/channels/:channelId/removeMember',
   ],
   verifyJWT,
   ResolveEmailUser,
@@ -58,7 +60,11 @@ v1Router.post(
 )
 
 v1Router.delete(
-  '/workspace/:slug/removeMember',
+  [
+    '/workspace/:slug/removeMember',
+    '/workspace/:slug/channels/:channelId/member',
+    '/workspace/:slug/channels/:channelId/removeMember',
+  ],
   verifyJWT,
   ResolveEmailUser,
   memberResolutionProxy
