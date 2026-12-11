@@ -16,6 +16,8 @@ const EnvConfiguration = {
   BACKEND_GO_SERVICE: process.env.BACKEND_GO_SERVICE,
   REDIS_HOST: process.env.REDIS_HOST,
   REDIS_PORT: process.env.REDIS_PORT,
+  SMTP_USER: process.env.SMTP_USER,
+  SMTP_PASS: process.env.SMTP_PASS,
 }
 
 export default EnvConfiguration
