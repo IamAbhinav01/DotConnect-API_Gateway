@@ -8,11 +8,13 @@ import { connectToDB } from './config/db.config.js'
 import { errorHandler } from './middleware/error.middleware.js'
 import apiRouter from './routes/index.js'
 import { emailWorker } from './workers/email.workers.js'
+import bullRouter from './routes/admin/index.js'
 
 const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+app.use('/admin', bullRouter)
 app.use(
   cors({
     origin: ['http://localhost:5173', 'http://localhost:5174'],
