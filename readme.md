@@ -3,6 +3,7 @@
 ## Architecture
 
 ![API Gateway architecture](./Architecture.png)
+![EMAIL SERVICE architecture](EmailService.png)
 
 ## Connecting the frontend and Go service
 
