@@ -3,6 +3,9 @@ import { type EmailPayload } from '../schema/bull.schema.js'
 import { EmailWorkerError } from '../utils/errors/application.error.js'
 import { User } from '../schema/mongoose.schema.js'
 import { getLogger } from '../config/logger.config.js'
+import transporter from '../config/nodemailer.config.js'
+import EnvConfiguration from '../config/env.config.js'
+import { buildWorkspaceWelcomeEmail } from '../utils/mails/mail.util.js'
 
 const logger = getLogger('worker')
 
@@ -27,7 +30,23 @@ export const emailWorker = new Worker<EmailPayload>(
         logger.info('Fetched the user email from the job')
         email = user.email
       }
-      const username = email.split('@')[0]
+      const username: string = email.split('@')[0] || 'there'
+      const workspaceName = job.data.workspaceName
+      const workspaceUrl = job.data.slug
+
+      const { subject, text, html } = buildWorkspaceWelcomeEmail({
+        username,
+        workspaceName,
+        workspaceUrl,
+      })
+
+      await transporter.sendMail({
+        from: EnvConfiguration.SMTP_USER,
+        to: email,
+        subject: subject,
+        text: text,
+        html: html,
+      })
     } catch (err) {
       throw new EmailWorkerError(
         `Error occured while working on the workspaceWelcomeJob : ${err}`
