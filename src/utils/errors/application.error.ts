@@ -56,3 +56,9 @@ export class AuthSignUpError extends ApplicationError {
     super('INTERNAL-SERVER-ERROR', message, StatusCodes.INTERNAL_SERVER_ERROR)
   }
 }
+
+export class EmailWorkerError extends ApplicationError {
+  constructor(message = 'Error occured while working on workspaceWelcomeJob') {
+    super('WORKER-SERVER-ERROR', message, StatusCodes.INTERNAL_SERVER_ERROR)
+  }
+}

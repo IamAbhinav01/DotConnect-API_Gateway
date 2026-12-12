@@ -1,6 +1,6 @@
 export interface EmailPayload {
   userId: string
-  email: string
+  email?: string
   workspaceName: string
   slug: string
 }

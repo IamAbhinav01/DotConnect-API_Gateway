@@ -1,7 +1,9 @@
 import { Queue } from 'bullmq'
-import redis from '../config/redis.config.js'
 import type { EmailPayload } from '../schema/bull.schema.js'
+import { bullConnection } from '../config/bull.config.js'
 
-const emailQueue = new Queue<EmailPayload>('EmailQueue', { connection: redis })
+const emailQueue = new Queue<EmailPayload>('EmailQueue', {
+  connection: bullConnection,
+})
 
 export default emailQueue

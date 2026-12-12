@@ -4,7 +4,10 @@ import type { EmailPayload } from '../schema/bull.schema.js'
 
 const logger = getLogger('producer')
 
-module.exports = async (payload: EmailPayload) => {
-  await emailQueue.add('workspaceWelcomeJob', payload)
+export const enqueueWorkspaceWelcomeEmail = async (payload: EmailPayload) => {
+  await emailQueue.add('workspaceWelcomeJob', payload, {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 2000 },
+  })
   logger.info('successfully added a job to the emailQueue queue')
 }
