@@ -7,6 +7,7 @@ import { getLogger } from './config/logger.config.js'
 import { connectToDB } from './config/db.config.js'
 import { errorHandler } from './middleware/error.middleware.js'
 import apiRouter from './routes/index.js'
+import { emailWorker } from './workers/email.workers.js'
 
 const app = express()
 
@@ -27,6 +28,7 @@ app.get('/ping', (req: Request, res: Response) => {
 app.use(errorHandler)
 
 await connectToDB()
+await emailWorker.waitUntilReady()
 app.listen(EnvConfiguration.PORT, () => {
   getLogger(SERVICES.MAIN).info(
     `Server listening on port ${EnvConfiguration.PORT}`

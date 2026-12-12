@@ -6,6 +6,7 @@ import { getLogger } from '../config/logger.config.js'
 import transporter from '../config/nodemailer.config.js'
 import EnvConfiguration from '../config/env.config.js'
 import { buildWorkspaceWelcomeEmail } from '../utils/mails/mail.util.js'
+import { bullConnection } from '../config/bull.config.js'
 
 const logger = getLogger('worker')
 
@@ -52,5 +53,6 @@ export const emailWorker = new Worker<EmailPayload>(
         `Error occured while working on the workspaceWelcomeJob : ${err}`
       )
     }
-  }
+  },
+  { connection: bullConnection }
 )

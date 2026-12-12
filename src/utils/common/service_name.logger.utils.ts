@@ -13,6 +13,7 @@ export const SERVICES = Object.freeze({
   NODEMAILER: 'nodemailer',
   PRODUCER: 'producer',
   WORKER: 'worker',
+  PROXY: 'proxy',
 } as const)
 
 export type ServiceName = (typeof SERVICES)[keyof typeof SERVICES]
